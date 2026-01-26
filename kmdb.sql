@@ -147,13 +147,16 @@ INSERT INTO movies (film, year_released, mpaa_rating, studio_id)
 VALUES ("Batman Begins", 2005, "PG-13",1), ("The Dark Knight", 2008, "PG-13", 1), ("The Dark Knight Rises", 2012, "PG-13", 1);
 
 INSERT INTO agents (person)
-VALUES ("Bryan Lourd"), ("David Wirtschafter"), ("Michelle Bohan"), ("Rick Yorn"), ("Peter Principato");
+VALUES ("Bryan Lourd"), ("David Wirtschafter"), ("Michelle Bohan"), ("Rick Yorn"), ("Peter Principato"), ("Ari Gold");
 
 INSERT INTO actors (full_name, agent_id)
 VALUES ("Christian Bale", 1), ("Heath Ledger", 2), ("Michael Caine", 1), ("Gary Oldman", 3), ("Aaron Eckhart", 1), ("Morgan Freeman", 1), ("Anne Hathaway", 2), ("Tom Hardy", 1), ("Liam Neeson", 1), ("Katie Holmes", 4), ("Maggie Gyllenhaal", 5), ("Joseph Gordon-Levitt", 1);
 
 INSERT INTO roles (movie_id, actor_id ,character_role)
 VALUES (1,1, "Batman / Bruce Wayne"), (2,1, "Batman / Bruce Wayne"), (3,1, "Batman / Bruce Wayne"), (2,2, "Joker"), (1,3, "Alfred Pennyworth"), (2,3,"Alfred Pennyworth"), (3,3,"Alfred Pennyworth"), (1,4,"Jim Gordon"), (2,4,"Jim Gordon"), (3,4,"Jim Gordon"), (2,5,"Harvey Dent / Two-Face"), (1,6,"Lucius Fox"), (2,6,"Lucius Fox"), (3,6, "Lucius Fox"), (3,7, "Selina Kyle / Catwoman"), (3,8, "Bane"), (1,9,"Ra's al Ghul"), (1,10, "Rachel Dawes"),(2,11, "Rachel Dawes"), (3,12,"John Blake");
+
+UPDATE actors 
+SET agent_id = 6 where id = 1;
 
 -- Prints a header for the movies output
 .print "Movies"
@@ -210,6 +213,8 @@ SELECT movies.film, actors.full_name, character_role from roles inner join movie
 
 -- ***TODO!***
 -- The SQL statement for the represented actor(s) output goes here.
+
+Select full_name from actors inner join agents on agents.id = actors.agent_id where agents.person = "Ari Gold";
 
 -- Example output:
 -- Represented by agent
