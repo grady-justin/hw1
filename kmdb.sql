@@ -96,12 +96,64 @@
 -- Drop existing tables, so you'll start fresh each time this script is run.
 -- TODO!
 
+DROP TABLE IF EXISTS studios;
+DROP TABLE IF EXISTS movies;
+DROP TABLE IF EXISTS agents;
+DROP TABLE IF EXISTS actors;
+DROP TABLE IF EXISTS roles;
+
 -- Create new tables, according to your domain model
 -- TODO!
+
+CREATE TABLE studios (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    company TEXT
+);
+
+CREATE TABLE movies ( 
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    film TEXT,
+    year_released INTEGER,
+    mpaa_rating TEXT,
+    studio_id INTEGER
+);
+
+CREATE TABLE agents (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    person TEXT
+);
+
+CREATE TABLE actors (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    full_name TEXT,
+    agent_id INTEGER
+);
+
+CREATE TABLE roles (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    movie_id INTEGER,
+    actor_id INTEGER,
+    character_role TEXT
+);
 
 -- Insert data into your database that reflects the sample data shown above
 -- Use hard-coded foreign key IDs when necessary
 -- TODO!
+
+INSERT INTO studios (company)
+VALUES ("Warner Bros.");
+
+INSERT INTO movies (film, year_released, mpaa_rating, studio_id)
+VALUES ("Batman Begins", 2005, "PG-13",1), ("The Dark Knight", 2008, "PG-13", 1), ("The Dark Knight Rises", 2012, "PG-13", 1);
+
+INSERT INTO agents (person)
+VALUES ("Bryan Lourd"), ("David Wirtschafter"), ("Michelle Bohan"), ("Rick Yorn"), ("Peter Principato");
+
+INSERT INTO actors (full_name, agent_id)
+VALUES ("Christian Bale", 1), ("Heath Ledger", 2), ("Michael Caine", 1), ("Gary Oldman", 3), ("Aaron Eckhart", 1), ("Morgan Freeman", 1), ("Anne Hathaway", 2), ("Tom Hardy", 1), ("Liam Neeson", 1), ("Katie Holmes", 4), ("Maggie Gyllenhaal", 5), ("Joseph Gordon-Levitt", 1);
+
+INSERT INTO roles (movie_id, actor_id ,character_role)
+VALUES (1,1, "Batman / Bruce Wayne"), (2,1, "Batman / Bruce Wayne"), (3,1, "Batman / Bruce Wayne"), (2,2, "Joker"), (1,3, "Alfred Pennyworth"), (2,3,"Alfred Pennyworth"), (3,3,"Alfred Pennyworth"), (1,4,"Jim Gordon"), (2,4,"Jim Gordon"), (3,4,"Jim Gordon"), (2,5,"Harvey Dent / Two-Face"), (1,6,"Lucius Fox"), (2,6,"Lucius Fox"), (3,6, "Lucius Fox"), (3,7, "Selina Kyle / Catwoman"), (3,8, "Bane"), (1,9,"Ra's al Ghul"), (1,10, "Rachel Dawes"),(2,11, "Rachel Dawes"), (3,12,"John Blake");
 
 -- Prints a header for the movies output
 .print "Movies"
@@ -118,6 +170,8 @@
 -- The Dark Knight        2008           PG-13  Warner Bros.
 -- The Dark Knight Rises  2012           PG-13  Warner Bros.
 
+SELECT film, year_released, mpaa_rating, studios.company from movies inner join studios on studios.id = movies.studio_id;
+
 -- Prints a header for the cast output
 .print ""
 .print "Top Cast"
@@ -126,6 +180,8 @@
 
 -- ***TODO!***
 -- The SQL statement for the cast output goes here.
+
+SELECT movies.film, actors.full_name, character_role from roles inner join movies on movies.id = roles.movie_id inner join actors on actors.id = roles.actor_id order by film;
 
 -- Example output:
 -- Top Cast
